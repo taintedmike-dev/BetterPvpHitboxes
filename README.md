@@ -5,7 +5,7 @@ One source tree that produces a working jar for every Minecraft release from **1
 
 ## What it does
 
-Outlines the hitbox of **other players** while any one of four things is true:
+Outlines the hitbox of **other players** while any one of five things is true:
 
 - they are standing in a cobweb;
 - they are swimming through water;
@@ -14,14 +14,18 @@ Outlines the hitbox of **other players** while any one of four things is true:
   test vanilla's own `Entity#isCrawling()` makes;
 - they are gliding on an elytra, which vanilla gives a pose of its own. Creative flight is **not**
   covered: a player hovering that way (double-tapping jump in creative mode) keeps the standing pose,
-  so there is no state to detect.
+  so there is no state to detect;
+- they are walking or standing — the fallback, so any other player at all gets a box if that switch is
+  on.
 
 Each trigger has its own switch **and its own outline color**, all of them under one master toggle that
 can also be flipped from a key binding (unbound until one is set in Options → Controls, where it is
 listed under *taintedmikes better pvphitboxes*, or from the settings screen itself). The inside of
 a highlighted box can optionally be **tinted** as well, at an opacity of its own, in the color of
-whichever trigger matched, and boxes can be limited to players within a chosen **distance** — 64 blocks
-by default, which is past the point where a box is still visible, so it costs nothing to leave alone.
+whichever trigger matched. The player under the **crosshair** can be recoloured on top of that, in a
+color of its own. Boxes can be limited to players within a chosen **distance** — 1 to 64 blocks in
+half-block steps, 64 by default, which is past the point where a box is still visible, so it costs
+nothing to leave alone.
 
 It stays purely visual: targeting, reach, collision and hit registration are untouched, and both the
 outline and the tint are occluded by blocks exactly like vanilla's own F3+B overlay, so it is not a
@@ -52,7 +56,7 @@ Rather than fork the project per version, everything is shared except the render
 | `previewrender/<era>/` | One way of drawing that copy per GUI entity-rendering era: `PreviewRenderer`, which does vanilla's inventory-preview arithmetic and adds the quarter turn the lying poses need. Three eras, because the GUI drew entities immediately up to 1.21.5, handed them over as render states from 1.21.6, and fetched those states from the render manager from 1.21.9. |
 | `versions/<target>/` | One Gradle subproject per build target. Each is a few lines: which Minecraft version, which mappings, which Fabric API, which Mod Menu, which renderer era, which input era, which pose era, which preview eras, and which Minecraft versions the resulting jar claims to support. |
 | `gradle/target.gradle` | The shared build logic those subprojects apply. |
-| `release/` | Copies of the jars, ready to upload. The Desktop copy of the same jars lives in `Desktop\cobweb`, not loose on the Desktop. |
+| `release/` | Copies of the built jars, ready to upload. |
 
 ## Build targets
 
@@ -229,26 +233,29 @@ Three screens, none of which needs a configuration library to ship with the mod.
 built from vanilla widgets; the picker paints itself out of plain rectangles; the key screen only has
 to catch one keystroke.
 
-- **`BetterPvpHitboxesConfigScreen`** — the screen Mod Menu opens. Seven rows: the master switch beside the
-  key that flips it, one row per trigger, line width beside draw distance, and the tint. A trigger's row
-  is its switch on the left and the button for its color on the right, that button being labelled with
-  the color's name — or its hex code, when it is not one of the presets — and painting a small swatch of
-  the color on its right hand end. Line width and distance share a row because they are both rendering
-  settings, and that is what keeps the screen at the seven rows a short window can hold; the distance
-  slider covers 8 to 64 blocks and is rounded to whole blocks. The tint row is a switch on the left
-  and, on the right, a slider for how strong the tint is, greyed out while the tint is switched off;
-  there is no fifth color to choose, because the tint takes the color of whichever trigger matched.
-  Reset and Done share the bottom bar. The rows spread further apart the taller the window is, so a
-  large window gets roomy rows rather than a bare patch under the last one, and the one-line hint is
-  only drawn when the rows stop clear of it.
+- **`BetterPvpHitboxesConfigScreen`** — the screen Mod Menu opens. It has two pages, **Triggers** and
+  **Overlay**, because the nine option rows do not fit above the buttons on the shortest window the
+  game allows. *Triggers* holds the master switch beside the key that flips it, then one row per
+  trigger: Cobwebs, Swimming, Crawling, Gliding and Walking. A trigger's row is its switch on the left
+  and the button for its color on the right, that button being labelled with the color's name — or its
+  hex code, when it is not one of the presets — and painting a small swatch of the color on its right
+  hand end. *Overlay* holds line width beside draw distance, the tint switch and its opacity slider,
+  and the target highlight switch beside its color. Line width and distance share a row because they
+  are both rendering settings; the distance slider covers 1 to 64 blocks in half-block steps. The tint
+  slider is greyed out while the tint is switched off, and there is no extra color to choose for the
+  tint, because it takes the color of whichever trigger matched. Reset and Done share the bottom bar.
+  The rows spread further apart the taller the window is, so a large window gets roomy rows rather
+  than a bare patch under the last one, and the one-line hint is only drawn when the rows stop clear
+  of it. Switching pages is instant and the page you were on survives a resize.
 
   In the margin beside the rows, when the window is wide enough to leave one, sits a **sample**: a dark
   panel holding the player's own model with nothing worn or held but the elytra that belongs to the
   flying state — standing in a cobweb while the Cobwebs state is the one on — and under it one button
-  per state: Cobwebs, Crawling, Swimming and Gliding. Pressing a button puts the model into that state's
-  pose and redraws the box around it in that trigger's color, at the live line width and tint opacity: a
-  player standing in a cobweb, a player lying face down swimming or crawling (vanilla gives both the
-  same pose, and the same 0.6 by 0.6 box), and a gliding player wearing that elytra with its wings out.
+  per state: Cobwebs, Crawling, Swimming, Gliding and Walking. Pressing a button puts the model into
+  that state's pose and redraws the box around it in that trigger's color, at the live line width and
+  tint opacity: a player standing in a cobweb, a player lying face down swimming or crawling (vanilla
+  gives both the same pose, and the same 0.6 by 0.6 box), a gliding player wearing that elytra with its
+  wings out, and a walking player standing with no web around them.
   Because nothing ever ticks the copy, it answers for itself the three things the game would
   otherwise have worked out by ticking it: how far the body has leaned over, how long the glide has
   been going, and whether the elytra is out — so each state reads as the real pose rather than as a
@@ -286,9 +293,10 @@ to catch one keystroke.
   look right in a menu and never fire), and `options.txt` is written immediately rather than when the
   game is closed.
 
-All four colors default to white, so the look after an upgrade is exactly what it was before the
-colors were split apart. The tint is off by default as well, and starts at 35%, and the distance starts
-at the top of its range, so an upgrade past this version looks exactly like the one before it too.
+All five trigger colors default to white, the look the mod had before the colors were split apart, and
+the target highlight defaults to red so it stands out without any setup. The tint is off by default as
+well, and starts at 35%, and the distance starts at the top of its range, so a fresh install looks
+exactly like the one before it too.
 
 The wheel is painted with `DrawContext.fill` rectangles rather than a generated texture. Filling
 rectangles is the one drawing call that is identical on all seven targets, whereas a texture would
@@ -500,8 +508,8 @@ upgrade needs no action at all.
 
 ### Seen in a world
 
-The drawing code only runs for **another** player who is in a cobweb, swimming, crawling, or gliding
-on an elytra, so it cannot be checked from a single client parked at the title screen. It was
+The drawing code only runs for **another** player who is in one of the five states, so it cannot be
+checked from a single client parked at the title screen. It was
 therefore exercised the way it is meant to be seen: a dev server (`tools/two-player.ps1`, described
 under *Checking it in a world*) with two clients in it, one standing in a cobweb and one looking at
 him from five blocks away. The observer's config was seeded with cobweb `#1A80FF`, width `3.0` and the
@@ -531,9 +539,9 @@ The sample was driven the same way, with a temporary probe that opens the settin
 client tick so that a capture can be taken of it. The probe was removed afterwards and nothing of
 it ships in the jars.
 
-Each of the four states was clicked in turn and captured, with one colour per trigger seeded
-(cobweb `#1A80FF`, crawling `#00C000`, swimming `#FFD700`, gliding `#FF3030`) so that the colour of
-the box proves which state is showing:
+Each of the five states was clicked in turn and captured, with one colour per trigger seeded
+(cobweb `#1A80FF`, crawling `#00C000`, swimming `#FFD700`, gliding `#FF3030`, walking
+`#FF00FF`) so that the colour of the box proves which state is showing:
 
 | Check | Result |
 |---|---|
@@ -551,11 +559,11 @@ read as the poses they are. See *The glide era*.
 
 ### What has still not been verified
 
-- Only the **cobweb** trigger has been seen in a world. The other three are decided by the player's
+- Only the **cobweb** trigger has been seen in a world. The other four are decided by the player's
   pose (`EntityPose.SWIMMING`, `CRAWLING`, `GLIDING`) and by water contact, and those branches have not
   been driven on screen. They share the tracker, the colour lookup and the renderer with the cobweb
   case, so what is untested is the trigger condition itself, not the drawing. The *sample* on the
-  settings screen does show all three poses, but that is the mod's own copy of a player, not another
+  settings screen does show all five states, but that is the mod's own copy of a player, not another
   player in a world.
 - One player, one distance, one colour per run. Two players in view at once, the distance limit at its
   edge, and a dozen boxes in a crowded area are reasoned about but not photographed.
@@ -598,6 +606,11 @@ earlier run of the same probe took each trigger's picker in turn and confirmed t
 leaves the others untouched, that the color button labels follow the selection ("Aqua", or a hex code
 for a custom color), that the picker opens on the color the row shows, and that all four colors
 persist to the file. The probe was removed afterwards and nothing of it ships in the jars.
+
+The captures and measurements in this section were taken on the single-page screen that shipped up to
+1.2.2, and are kept as the record of those probes. 1.3.3 splits the settings over two pages and
+adds the Walking and Target rows; the same checks were re-run on 26.3 and are summarised under
+*Changed in 1.3.3* above. The gallery images still show the earlier screen.
 
 The settings screen was checked the same way again each time it gained a row. The current layout was
 captured at the 427x240 GUI the 854x480 launcher window gives, which is the tightest layout the game

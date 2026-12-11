@@ -15,7 +15,7 @@ taintedmikes better pvphitboxes
 ## Summary (search-result line, must stay under 256 characters)
 
 ```
-Outlines another player's hitbox while they are in a cobweb, swimming, crawling or gliding on an elytra — optionally tinting the inside too. Purely visual and client-side: targeting, reach and hit registration are untouched, and blocks still hide it.
+Outlines other players' hitboxes in cobwebs, while swimming, crawling, gliding or walking — optionally tinted, with the crosshair target in its own colour. Purely visual: targeting, reach and hit registration are untouched.
 ```
 
 ---
@@ -23,10 +23,10 @@ Outlines another player's hitbox while they are in a cobweb, swimming, crawling 
 ## Description (project page body, markdown)
 
 ```markdown
-Four situations make another player's hitbox almost impossible to judge by eye: they are caught in a
-cobweb, they are swimming, they are crawling through a gap, or they are gliding past on an elytra. This
-mod draws the real outline of their box in exactly those four cases, and nowhere else — vanilla's
-**F3+B** overlay, narrowed to the moments you actually need it.
+Five situations make another player's hitbox almost impossible to judge by eye: they are caught in a
+cobweb, they are swimming, they are crawling through a gap, they are gliding past on an elytra, or they
+are simply walking up to you. This mod draws the real outline of their box in exactly those cases, and
+nowhere else — vanilla's **F3+B** overlay, narrowed to the moments you actually need it.
 
 ## What it does
 
@@ -36,10 +36,14 @@ mod draws the real outline of their box in exactly those four cases, and nowhere
   gives a player who no longer fits standing up, and which it draws with the same pose as swimming.
 - Outlines them while they are **gliding on an elytra**. Creative flight, where a player only hovers,
   has no state of its own, so that is not covered.
+- Outlines them while they are **walking or standing** — the fallback for any other player at all,
+  with its own switch and colour of its own.
+- Recolours the box of whichever player is under your **crosshair**, without adding a box that would
+  not otherwise be drawn.
 - Optionally **tints the inside** of a highlighted box, at an opacity you choose, in whichever
   trigger's color applied — so a player is not just outlined but visible through the box.
-- Lets you **limit the distance** boxes are drawn at — 8 to 64 blocks, 64 by default — so a busy
-  server stays readable and cheap.
+- Lets you **limit the distance** boxes are drawn at — 1 to 64 blocks in half-block steps, 64 by
+  default — so a busy server stays readable and cheap.
 - Comes with a **key binding** that flips the whole overlay on and off and says which way it went in
   the action bar, for when opening a menu is not practical. It is set from the mod's own settings
   screen: the **Key** button next to the master switch waits for the next key you press.
@@ -53,25 +57,32 @@ mod draws the real outline of their box in exactly those four cases, and nowhere
 
 ## Settings
 
-**Mod Menu → taintedmikes better pvphitboxes**: a master switch with its key binding beside it,
-then a switch and a color for each of the four triggers — **Cobwebs**, **Swimming**, **Crawling** and
-**Gliding** — line width beside the draw distance, then the tint, and reset to defaults. Saved to
+**Mod Menu → taintedmikes better pvphitboxes**: two pages. **Triggers** holds a master switch with its
+key binding beside it, then a switch and a colour for each of the five triggers — **Cobwebs**,
+**Swimming**, **Crawling**, **Gliding** and **Walking**. **Overlay** holds line width beside the draw
+distance, the tint, the target highlight, and reset to defaults. Saved to
 `config/betterpvphitboxes.json`.
 
-Each color is picked from a color wheel — a ring of every hue, with a square of light and dark shades
-inside it — and every trigger's row shows a small swatch of what it is set to. The four colors are
-independent: a player caught in a cobweb, a player swimming, a player crawling and a player gliding
-can all look completely different.
+Each colour is picked from a colour wheel — a ring of every hue, with a square of light and dark shades
+inside it — and every trigger's row shows a small swatch of what it is set to. The five colours are
+independent: a player caught in a cobweb, a player swimming, a player crawling, a player gliding and a
+player simply walking can all look completely different. The target highlight has its own colour as
+well.
 
 **Distance** is the other half of that row: boxes are only drawn for players within that many blocks,
-from 8 up to 64. It starts at 64, which is far enough that a box is not visible on screen anyway, so
-you can leave it alone; turning it down is for crowded servers, where a dozen outlines at once is
-harder to read than the four you care about.
+from 1 up to 64 in half-block steps. It starts at 64, which is far enough that a box is not visible on
+screen anyway, so you can leave it alone; turning it down is for crowded servers, where a dozen outlines
+at once is harder to read than the five you care about.
 
 The tint is the last row: a switch, and an opacity slider that greys out while the switch is off. It
-takes the color of whichever trigger matched, so there is no fifth color to choose, and it stays
+takes the color of whichever trigger matched, so there is no extra color to choose, and it stays
 see-through on purpose — you want to see the player inside the box, not a solid block. It is off by
 default, and starts at 35% when you turn it on.
+
+The **target highlight** is a switch and colour of its own, on the Overlay page: while it is on,
+whichever player is under the crosshair is drawn in that colour instead of their state's. It only
+recolours a box that is already being drawn — it never adds one — and it reads the crosshair the game
+has already worked out, so no extra raycast is made.
 
 The key binding starts **unbound** and is set from the mod's own screen: the **Key** button on the top
 row waits for the next key you press, with Escape to back out and Backspace to clear it. A key that
@@ -82,8 +93,8 @@ state in the action bar. Like any Minecraft key binding, it responds while no me
 
 Beside the rows, when the window is wide enough, there is a **sample**: your own skin with nothing
 worn or held but the elytra that belongs to the flying state — standing in a cobweb while the Cobwebs
-state is the one chosen — and a button under it for each state: Cobwebs, Crawling, Swimming and
-Gliding. A button puts the model into that state's pose and redraws the box around it in that trigger's
+state is the one chosen — and a button under it for each state: Cobwebs, Crawling, Swimming, Gliding and
+Walking. A button puts the model into that state's pose and redraws the box around it in that trigger's
 color, at your line width and tint opacity, so a color, a width or an opacity can be judged — and the
 states compared — without needing another player to walk past. The box keeps the world's shape *and* its
 place: the game never moves a lying model, it only turns it about the player's own origin, so the box
