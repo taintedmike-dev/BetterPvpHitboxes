@@ -3,6 +3,32 @@
 One source tree that produces a working jar for every Minecraft release from **1.21 through
 1.21.11**, plus a second project under `mc26/` for **26.1 through 26.3**.
 
+## Download
+
+Ready-built jars are attached to the
+**[latest release](https://github.com/taintedmike-dev/BetterPvpHitboxes/releases/latest)**. Pick the one
+whose `+…` suffix matches your Minecraft version:
+
+| Minecraft | File |
+|---|---|
+| 1.21, 1.21.1 | `BetterPvpHitboxes-1.3.3+1.21-1.21.1.jar` |
+| 1.21.2, 1.21.3 | `BetterPvpHitboxes-1.3.3+1.21.2-1.21.3.jar` |
+| 1.21.4 | `BetterPvpHitboxes-1.3.3+1.21.4.jar` |
+| 1.21.5 | `BetterPvpHitboxes-1.3.3+1.21.5.jar` |
+| 1.21.6 – 1.21.8 | `BetterPvpHitboxes-1.3.3+1.21.6-1.21.8.jar` |
+| 1.21.9, 1.21.10 | `BetterPvpHitboxes-1.3.3+1.21.9-1.21.10.jar` |
+| 1.21.11 | `BetterPvpHitboxes-1.3.3+1.21.11.jar` |
+| 26.1 – 26.1.2 | `BetterPvpHitboxes-1.3.3+26.1.jar` |
+| 26.2 | `BetterPvpHitboxes-1.3.3+26.2.jar` |
+| 26.3 | `BetterPvpHitboxes-1.3.3+26.3.jar` |
+
+To install: install **Fabric Loader** for that Minecraft version, put **Fabric API** in the `mods`
+folder, then put this jar beside it. **Mod Menu** is optional and only adds an entry to open the
+settings screen. Java 21 is required for 1.21.x; the 26.x builds need Java 25.
+
+Everything below is about working on the source — the layout, the renderer eras, the build targets and
+the checks behind each release.
+
 ## What it does
 
 Outlines the hitbox of **other players** while any one of five things is true:
