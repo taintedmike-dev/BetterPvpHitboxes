@@ -1,0 +1,20 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap'
+}
+
+ext.target = [
+	mcVersion        : '1.21.5',
+	yarnVersion      : '1.21.5+build.1',
+	fabricApiVersion : '0.128.2+1.21.5',
+	modMenuVersion   : '14.0.2',
+	minecraftRange   : '>=1.21.5 <1.21.6',
+	rendererEra      : 'eraB3',
+	inputEra         : 'legacy',
+	poseEra          : 'gliding',
+	previewEra       : 'immediate',
+	glideEra         : 'new',
+	webTexEra      : 'two',
+	label            : '1.21.5',
+]
+
+apply from: rootProject.file('gradle/target.gradle')

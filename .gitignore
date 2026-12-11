@@ -1,0 +1,26 @@
+# Gradle / Loom
+.gradle/
+build/
+run/
+runclient-out.txt
+runclient-err.txt
+
+# Game directories of the two-player check (tools/two-player.ps1): a server and two clients, each
+# with its own world, options, logs and screenshots
+run-server/
+run-host/
+run-guest/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Release binaries: jars are built by Gradle, and the screenshots are re-uploaded to Modrinth
+release/*.jar
+release/*.png
+
+# OS noise
+.DS_Store
+Thumbs.db
+*.log

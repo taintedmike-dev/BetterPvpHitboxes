@@ -1,0 +1,27 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+// Build for Minecraft 26.x and newer.
+//
+// 26.1 is the first unobfuscated Minecraft: Yarn no longer exists for it, so this tree uses
+// Mojang's own names and the plain (non-remapping) Loom plugin. It is a separate build from the
+// 1.21.x one next door, which keeps using Yarn and keeps building exactly as it did.
+rootProject.name = 'betterpvphitboxes-mc26'
+
+[
+	'26.1',   // covers 26.1, 26.1.1, 26.1.2
+	'26.2',
+	'26.3',
+].each { v ->
+	def safe = 'v' + v.replace('.', '_')
+	include safe
+	project(":${safe}").projectDir = file("versions/${v}")
+}

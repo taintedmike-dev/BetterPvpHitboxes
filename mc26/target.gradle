@@ -1,0 +1,104 @@
+// Shared configuration for one 26.x build target.
+// A subproject sets `ext.target` and then applies this script.
+//
+// The code lives in mc26/common and the per-era variants beside it. 26.1, 26.2 and 26.3 share one
+// class layout and one GUI/render API, so all three targets point at the same directories.
+//
+// Differences from the 1.21.x build:
+//   * the plugin is `fabric-loom`, not `fabric-loom-remap`: 26.x is not obfuscated, so there is
+//     nothing to remap and no `mappings` line;
+//   * dependencies are `implementation`, not `modImplementation`;
+//   * the jar task is `jar`, not `remapJar`;
+//   * Java 25, not 21.
+
+def t = project.ext.target
+
+version = "${rootProject.mod_version}+${t.label}"
+group = rootProject.maven_group
+
+base {
+	archivesName = rootProject.archives_base_name
+}
+
+repositories {
+	// Mod Menu is not on Maven Central, it lives in the Terraformers repository.
+	maven {
+		name = 'TerraformersMC'
+		url = 'https://maven.terraformersmc.com/releases/'
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${t.mcVersion}"
+	implementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${t.fabricApiVersion}"
+
+	// Mod Menu provides the in-game configuration screen. Compile against its API only.
+	implementation "com.terraformersmc:modmenu:${t.modMenuVersion}"
+}
+
+sourceSets {
+	main {
+		java {
+			srcDir rootProject.file('common/src/main/java')
+			srcDir rootProject.file("renderers/${t.rendererEra}/src/main/java")
+			srcDir rootProject.file("platform/${t.platformEra}/src/main/java")
+			srcDir rootProject.file("gui26/src/main/java")
+			srcDir rootProject.file("previewrender/era26/src/main/java")
+			srcDir rootProject.file("previews/era26/src/main/java")
+			srcDir rootProject.file("webtex/era26/src/main/java")
+		}
+		resources {
+			srcDir rootProject.file('common/src/main/resources')
+		}
+	}
+}
+
+processResources {
+	inputs.property 'version', project.version
+	inputs.property 'minecraft_range', t.minecraftRange
+
+	filesMatching('fabric.mod.json') {
+		expand 'version': project.version, 'minecraft_range': t.minecraftRange
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+// Runs for the in-world check: the mod only draws for *another* player, so verifying it takes a
+// server and two clients. Each gets a directory of its own, because options.txt, the log and the
+// screenshot folder all belong to one instance.
+loom {
+	runs {
+		server {
+			runDir 'run-server'
+			programArgs '--nogui'
+		}
+
+		clientHost {
+			runDir 'run-host'
+			programArgs '--username', 'taintedmike', '--quickPlayMultiplayer', 'localhost:25599'
+		}
+
+		clientGuest {
+			runDir 'run-guest'
+			programArgs '--username', 'PlayerTwo', '--quickPlayMultiplayer', 'localhost:25599'
+		}
+	}
+}
+
+jar {
+	from(rootProject.file('../LICENSE')) {
+		rename { "${it}_${base.archivesName.get()}" }
+	}
+}

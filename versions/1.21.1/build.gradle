@@ -1,0 +1,21 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap'
+}
+
+// Makes one jar that runs on 1.21 and 1.21.1.
+ext.target = [
+	mcVersion        : '1.21.1',
+	yarnVersion      : '1.21.1+build.3',
+	fabricApiVersion : '0.116.17+1.21.1',
+	modMenuVersion   : '11.0.5',
+	minecraftRange   : '>=1.21 <1.21.2',
+	rendererEra      : 'eraB1',
+	inputEra         : 'legacy',
+	poseEra          : 'fallFlying',
+	previewEra       : 'immediate',
+	glideEra         : 'old',
+	webTexEra      : 'one',
+	label            : '1.21-1.21.1',
+]
+
+apply from: rootProject.file('gradle/target.gradle')

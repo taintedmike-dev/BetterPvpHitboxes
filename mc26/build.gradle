@@ -1,0 +1,11 @@
+// Root build script for the 26.x targets.
+//
+// Every jar is produced by a subproject under versions/. The plugin is declared but not applied,
+// so each subproject can apply it without repeating the version.
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+}
+
+subprojects {
+	group = rootProject.maven_group
+}

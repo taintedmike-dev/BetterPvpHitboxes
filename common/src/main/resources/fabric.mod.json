@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "betterpvphitboxes",
+	"version": "${version}",
+	"name": "taintedmikes better pvphitboxes",
+	"description": "Draws an outline around another player's hitbox while they are in a cobweb, swimming, crawling or gliding - or, with the walking switch on, around any other player at all. Purely visual - it does not change what you can target or hit. Made by taintedmike.",
+	"authors": [
+		"taintedmike"
+	],
+	"contact": {},
+	"license": "MIT",
+	"icon": "assets/betterpvphitboxes/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.taintedmike.betterpvphitboxes.BetterPvpHitboxesMod"
+		],
+		"modmenu": [
+			"dev.taintedmike.betterpvphitboxes.compat.modmenu.ModMenuIntegration"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "${minecraft_range}",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"recommends": {
+		"modmenu": "*"
+	}
+}

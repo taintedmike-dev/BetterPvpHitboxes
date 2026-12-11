@@ -1,0 +1,29 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+rootProject.name = 'betterpvphitboxes-multiversion'
+
+// One subproject per build target. A target covers a whole Minecraft release series
+// (e.g. 1.21.6 - 1.21.8), because the patch releases in a series share a class layout,
+// so a single jar runs on all of them.
+[
+	'1.21.1',    // covers 1.21,   1.21.1
+	'1.21.3',    // covers 1.21.2, 1.21.3
+	'1.21.4',
+	'1.21.5',
+	'1.21.8',    // covers 1.21.6, 1.21.7, 1.21.8
+	'1.21.10',   // covers 1.21.9, 1.21.10
+	'1.21.11',
+].each { v ->
+	def safe = 'v' + v.replace('.', '_')
+	include safe
+	project(":${safe}").projectDir = file("versions/${v}")
+}

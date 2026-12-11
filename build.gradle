@@ -1,0 +1,14 @@
+// Root build script.
+//
+// There is nothing to build here: every jar is produced by a subproject under versions/,
+// so that each one can be compiled against its own Minecraft version. The plugin is
+// declared (but not applied) so that the subprojects can apply it without repeating the
+// version.
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
+}
+
+subprojects {
+	// Shared identity for every target. Per-version values live in each build script.
+	group = rootProject.maven_group
+}

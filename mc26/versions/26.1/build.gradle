@@ -1,0 +1,16 @@
+plugins {
+	id 'net.fabricmc.fabric-loom'
+}
+
+// 26.1, 26.1.1 and 26.1.2 share a class layout, so one jar runs on all three.
+ext.target = [
+	mcVersion        : '26.1.2',
+	fabricApiVersion : '0.155.3+26.1.2',
+	modMenuVersion   : '18.0.2',
+	minecraftRange   : '>=26.1 <26.2',
+	rendererEra      : 'eraE',
+	platformEra      : 'era261',
+	label            : '26.1',
+]
+
+apply from: rootProject.file('target.gradle')

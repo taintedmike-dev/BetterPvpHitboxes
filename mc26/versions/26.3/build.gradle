@@ -1,0 +1,16 @@
+plugins {
+	id 'net.fabricmc.fabric-loom'
+}
+
+// Covers 26.3 and its patch releases.
+ext.target = [
+	mcVersion        : '26.3',
+	fabricApiVersion : '0.167.0+26.3',
+	modMenuVersion   : '21.0.1',
+	minecraftRange   : '>=26.3 <26.4',
+	rendererEra      : 'eraE',
+	platformEra      : 'era263',
+	label            : '26.3',
+]
+
+apply from: rootProject.file('target.gradle')

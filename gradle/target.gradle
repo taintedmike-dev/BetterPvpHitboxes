@@ -1,0 +1,120 @@
+// Shared configuration for one Minecraft build target.
+// A subproject sets `ext.target` and then applies this script.
+//
+// Everything the mod is made of lives once, in common/. Three things genuinely differ between
+// Minecraft versions, so each is pulled in from its own directory and nothing is copy-pasted
+// between targets:
+//
+//   renderers/<era>/  the hitbox renderer - the debug-drawing API changed four times
+//   guiinput/<era>/   how a screen receives the mouse - the shape of those methods changed in 1.21.9
+//   keyinput/<era>/   how a screen receives a keystroke - the same change, one method over
+//   keybinds/<era>/   a key binding's category is a string, and an identifier from 1.21.9
+//   poses/<era>/      the name of the gliding EntityPose - Yarn renamed that constant in 1.21.2
+//   previews/<era>/   how a preview player hands over its skin - renamed in the 1.21.9 rewrite
+//   previewrender/<era>/  how the GUI draws that preview player - changed in 1.21.6 and again in 1.21.9
+//   glide/<era>/      the name of the counter a gliding player is blended in with - Yarn renamed it too
+//   webtex/<era>/     the call that draws a texture into the screen - it changed shape three times
+//
+// `inputEra` covers guiinput, keyinput, keybinds and previews: the mouse-input change, the keystroke
+// change, the keybinding-category change and the skin-getter rename all landed in 1.21.9, so one
+// value picks the right variant of each.
+
+def t = project.ext.target
+
+version = "${rootProject.mod_version}+${t.label}"
+group = rootProject.maven_group
+
+base {
+	archivesName = rootProject.archives_base_name
+}
+
+repositories {
+	// Mod Menu is not on Maven Central, it lives in the Terraformers repository.
+	maven {
+		name = 'TerraformersMC'
+		url = 'https://maven.terraformersmc.com/releases/'
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${t.mcVersion}"
+	mappings "net.fabricmc:yarn:${t.yarnVersion}:v2"
+	modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${t.fabricApiVersion}"
+
+	// Mod Menu provides the in-game configuration screen. Compile against its API only.
+	modImplementation "com.terraformersmc:modmenu:${t.modMenuVersion}"
+}
+
+sourceSets {
+	main {
+		java {
+			srcDir rootProject.file('common/src/main/java')
+			srcDir rootProject.file("renderers/${t.rendererEra}/src/main/java")
+			srcDir rootProject.file("guiinput/${t.inputEra}/src/main/java")
+			srcDir rootProject.file("keyinput/${t.inputEra}/src/main/java")
+			srcDir rootProject.file("keybinds/${t.inputEra}/src/main/java")
+			srcDir rootProject.file("poses/${t.poseEra}/src/main/java")
+			srcDir rootProject.file("previews/${t.inputEra}/src/main/java")
+			srcDir rootProject.file("previewrender/${t.previewEra}/src/main/java")
+			srcDir rootProject.file("glide/${t.glideEra}/src/main/java")
+			srcDir rootProject.file("webtex/${t.webTexEra}/src/main/java")
+		}
+		resources {
+			srcDir rootProject.file('common/src/main/resources')
+		}
+	}
+}
+
+processResources {
+	inputs.property 'version', project.version
+	inputs.property 'minecraft_range', t.minecraftRange
+
+	filesMatching('fabric.mod.json') {
+		expand 'version': project.version, 'minecraft_range': t.minecraftRange
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+// Runs for the in-world check: the mod only draws for *another* player, so verifying it takes a
+// server and two clients. Each gets a directory of its own, because options.txt, the log and the
+// screenshot folder all belong to one instance - two clients sharing them would fight over all three.
+// The server listens on 25599 so it cannot collide with a game already running on the default port.
+loom {
+	runs {
+		server {
+			runDir 'run-server'
+			programArgs '--nogui'
+		}
+
+		clientHost {
+			client()
+			runDir 'run-host'
+			programArgs '--username', 'taintedmike', '--quickPlayMultiplayer', 'localhost:25599'
+		}
+
+		clientGuest {
+			client()
+			runDir 'run-guest'
+			programArgs '--username', 'PlayerTwo', '--quickPlayMultiplayer', 'localhost:25599'
+		}
+	}
+}
+
+jar {
+	from(rootProject.file('LICENSE')) {
+		rename { "${it}_${base.archivesName.get()}" }
+	}
+}

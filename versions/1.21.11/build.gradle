@@ -1,0 +1,21 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap'
+}
+
+// The version this mod originally shipped for. Uses vanilla's gizmo debug-drawing API.
+ext.target = [
+	mcVersion        : '1.21.11',
+	yarnVersion      : '1.21.11+build.6',
+	fabricApiVersion : '0.141.6+1.21.11',
+	modMenuVersion   : '17.0.1',
+	minecraftRange   : '>=1.21.11 <1.21.12',
+	rendererEra      : 'eraD',
+	inputEra         : 'modern',
+	poseEra          : 'gliding',
+	previewEra       : 'deferredNew',
+	glideEra         : 'new',
+	webTexEra      : 'four',
+	label            : '1.21.11',
+]
+
+apply from: rootProject.file('gradle/target.gradle')
