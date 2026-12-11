@@ -96,7 +96,8 @@ there is no player to copy. A narrow window drops it and keeps the rows.
 
 ## Requirements
 
-Minecraft 1.21 – 1.21.11 on Fabric · Fabric API required · Mod Menu optional · Java 21.
+Minecraft 1.21 – 1.21.11 on Fabric, plus 26.1 – 26.3 · Fabric API required · Mod Menu optional ·
+Java 21 (Java 25 for the 26.x builds).
 
 ## Downloading
 
@@ -112,6 +113,9 @@ is for:
 | `+1.21.6-1.21.8` | 1.21.6 – 1.21.8 |
 | `+1.21.9-1.21.10` | 1.21.9 – 1.21.10 |
 | `+1.21.11` | 1.21.11 |
+| `+26.1` | 26.1 |
+| `+26.2` | 26.2 |
+| `+26.3` | 26.3 |
 
 Some servers treat client-side hitbox overlays as against their rules — check before using it
 somewhere competitive.
@@ -123,7 +127,7 @@ Made by **taintedmike**. MIT licence.
 
 ## Changelog for the 1.3.3 version entries
 
-Use the same changelog on all seven entries.
+Use the same changelog on all ten entries.
 
 ```markdown
 Two new options, both off by default, so an upgrade looks exactly like 1.2.2 did.
@@ -162,7 +166,7 @@ Two new options, both off by default, so an upgrade looks exactly like 1.2.2 did
 
 ## Changelog for the 1.2.2 version entries
 
-Use the same changelog on all seven entries.
+Use the same changelog on all ten entries.
 
 ```markdown
 The sample on the settings screen now shows a player standing in a cobweb the way the game does.
@@ -196,7 +200,7 @@ The sample on the settings screen now shows a player standing in a cobweb the wa
 
 ## Changelog for the 1.2.1 version entries
 
-Use the same changelog on all seven entries.
+Use the same changelog on all ten entries.
 
 ```markdown
 The sample on the settings screen now shows the poses it is supposed to show.
@@ -239,7 +243,7 @@ The sample on the settings screen now shows the poses it is supposed to show.
 
 ## Changelog for the 1.2.0 version entries
 
-Use the same changelog on all seven entries.
+Use the same changelog on all ten entries.
 
 ```markdown
 The outline color is now set per trigger, so a player caught in a cobweb, a player swimming, a player
@@ -316,10 +320,10 @@ of their own.
 2. **Summary** → above.
 3. **Description** → above.
 4. **Icon** → `release\icon.png` (same file as `common\src\main\resources\assets\betterpvphitboxes\icon.png`).
-5. **Versions** → upload the seven `BetterPvpHitboxes-1.3.3+….jar` files as seven separate
+5. **Versions** → upload the ten `BetterPvpHitboxes-1.3.3+….jar` files as ten separate
    entries, `1.3.3`, channel Release,
    loader Fabric, Fabric API required, Mod Menu optional, each tagged with the Minecraft versions
-   in the table above.
+   in the table above. The three `+26.x` builds need Java 25.
 6. Upload **1.3.3** as the first version on this project. The name, mod id and package are new, so
    there are no earlier version entries to keep.
 7. **Gallery** → optional, but a project with no images looks unfinished. `release\gallery-inworld.png`

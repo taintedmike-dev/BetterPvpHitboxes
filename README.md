@@ -1,7 +1,7 @@
 # taintedmikes better pvphitboxes — multi-version build
 
 One source tree that produces a working jar for every Minecraft release from **1.21 through
-1.21.11**.
+1.21.11**, plus a second project under `mc26/` for **26.1 through 26.3**.
 
 ## What it does
 
@@ -40,7 +40,7 @@ Rather than fork the project per version, everything is shared except the render
 
 | Path | What it holds |
 |---|---|
-| `common/` | Everything that is the same on every version: the entrypoint, target selection and its per-tick cache (`HighlightTracker` — decides who gets an outline, and in which color), the config and its JSON persistence, the settings screens, the web drawn behind the sample (`PreviewCobweb`, plain rectangles so it needs no texture of its own), the Mod Menu integration, and the resources (icon, lang, `fabric.mod.json`). |
+| `common/` | Everything that is the same on every version: the entrypoint, target selection and its per-tick cache (`HighlightTracker` — decides who gets an outline, and in which color), the config and its JSON persistence, the settings screens, the web drawn behind the sample (`PreviewWeb`, plain rectangles so it needs no texture of its own), the Mod Menu integration, and the resources (icon, lang, `fabric.mod.json`). |
 | `renderers/<era>/` | One renderer implementation per rendering API era. Each era is a single file, `BetterPvpHitboxesRenderer.java`. |
 | `guiinput/<era>/` | One way of receiving the mouse per input API era. Each era is a single file, `WheelInputScreen.java`, and it is needed only because the color wheel is drawn straight into the screen instead of being wrapped in a widget. |
 | `keyinput/<era>/` | One way of receiving a keystroke per input API era. Each era is a single file, `KeyCaptureScreen.java`, the small screen that takes the next key pressed and gives it to the overlay toggle. |

@@ -83,7 +83,8 @@ function Read-Rcon($conn) {
 }
 
 $rconPort = 25575
-$rconPass = 'cobwebtest'
+# Generated per run: the server and the harness share it, and no password is stored in the repo.
+$rconPass = [guid]::NewGuid().ToString('N').Substring(0, 16)
 
 function Rcon-Login {
   $conn = New-Rcon $rconPort
@@ -301,7 +302,7 @@ $props = @(
   "rcon.port=$rconPort",
   "rcon.password=$rconPass",
   'broadcast-rcon-to-ops=false',
-  'motd=Cobweb harness'
+  'motd=PvpHitboxes harness'
 )
 [System.IO.File]::WriteAllLines((Join-Path $serverDir 'server.properties'), $props,
   (New-Object System.Text.UTF8Encoding($false)))
