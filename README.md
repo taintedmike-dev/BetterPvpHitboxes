@@ -609,10 +609,10 @@ persist to the file. The probe was removed afterwards and nothing of it ships in
 
 The captures and measurements in this section were taken on the single-page screen that shipped up to
 1.2.2, and are kept as the record of those probes. 1.3.3 splits the settings over two pages and
-adds the Walking and Target rows; the same checks were re-run on 26.3 and are summarised under
-*Changed in 1.3.3* above. The gallery images still show the earlier screen.
+adds the Walking and Target rows; the trigger, colour-wheel and key-binding checks were repeated on
+26.3 (see *Changed in 1.3.3*). The gallery images still show the earlier screen.
 
-The settings screen was checked the same way again each time it gained a row. The current layout was
+The settings screen was checked the same way again each time it gained a row. That layout was
 captured at the 427x240 GUI the 854x480 launcher window gives, which is the tightest layout the game
 allows: the seven rows come out 24px apart with 4px of daylight between them, line width and distance
 share the row below the triggers (`Line width: 1.0` beside `Distance: 64`), the tint switch and its
