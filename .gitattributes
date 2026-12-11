@@ -1,0 +1,10 @@
+# Keep one line ending per file in the repository, whatever OS a contributor uses.
+* text=auto eol=lf
+
+# Windows batch files are the exception: cmd.exe wants CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binaries are stored and checked out untouched.
+*.jar binary
+*.png binary

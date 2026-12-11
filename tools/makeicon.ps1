@@ -1,4 +1,6 @@
-# Regenerates the mod icon: assets/betterpvphitboxes/icon.png
+# Regenerates the mod icon in both resource trees:
+#   common/src/main/resources/assets/betterpvphitboxes/icon.png
+#   mc26/common/src/main/resources/assets/betterpvphitboxes/icon.png
 #
 # Deterministic vector-style drawing with System.Drawing - no generative model is involved, so the
 # result is reproducible from this file alone. Run it from anywhere:
@@ -192,6 +194,10 @@ $g.Dispose()
 $iconPath = Join-Path $root 'common\src\main\resources\assets\betterpvphitboxes\icon.png'
 $bmp.Save($iconPath, [System.Drawing.Imaging.ImageFormat]::Png)
 
+# The 26.x tree has its own resources folder, so the same icon is written there too.
+$iconPath26 = Join-Path $root 'mc26\common\src\main\resources\assets\betterpvphitboxes\icon.png'
+$bmp.Save($iconPath26, [System.Drawing.Imaging.ImageFormat]::Png)
+
 # ------------------------------------------------- preview: how it reads when small
 function Down([System.Drawing.Bitmap]$Src, [int]$N) {
 	$small = [System.Drawing.Bitmap]::new($N, $N)
@@ -223,4 +229,5 @@ $s32.Dispose(); $s64.Dispose(); $prev.Dispose(); $bmp.Dispose()
 
 $fi = Get-Item $iconPath
 "icon    : $iconPath  ($($fi.Length) bytes)"
+"icon 26 : $iconPath26  ($((Get-Item $iconPath26).Length) bytes)"
 "preview : $prevPath   [256px | 64px upscaled | 32px upscaled]"

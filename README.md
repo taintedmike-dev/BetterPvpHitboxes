@@ -73,7 +73,8 @@ class layout, so one jar runs on all of them. This mirrors how Mod Menu itself g
 | 1.21.10 | 1.21.9, 1.21.10 | `eraC` | `modern` | `gliding` | `deferredNew` | 16.0.1 |
 | 1.21.11 | 1.21.11 | `eraD` | `modern` | `gliding` | `deferredNew` | 17.0.1 |
 
-That is **7 jars for 12 Minecraft versions**.
+That is **7 jars for 12 Minecraft versions**, plus three more for 26.1 – 26.3 under the separate
+`mc26/` project (see *The 26.x tree*).
 
 ## The renderer eras
 
@@ -383,12 +384,13 @@ Two things to know before changing anything there:
 
 ## Status
 
-All seven targets **compile, package and launch**. Each one was started in its matching Minecraft
-version and the log confirms it loads and initialises:
+All ten builds **compile, package and launch** — the seven 1.21.x targets above and the three 26.x
+ones. Each was started in its matching Minecraft version and the log confirms it loads and
+initialises:
 
 ```
 Loading 57 mods:
-    - betterpvphitboxes 1.2.0+1.21-1.21.1
+    - betterpvphitboxes 1.3.3+1.21-1.21.1
 [betterpvphitboxes] No config file at ...\config\betterpvphitboxes.json, creating it with default values
 [betterpvphitboxes] taintedmikes better pvphitboxes loaded (enabled=true, cobweb color=#FFFFFF, swimming color=#FFFFFF, crawling color=#FFFFFF, gliding color=#FFFFFF, line width=1.0, distance=64.0, fill=false, fill opacity=0.35)
 ```
