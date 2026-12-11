@@ -460,8 +460,9 @@ Two additions, both off by default so an upgrade looks exactly like 1.2.2 did.
 - **The draw distance slider goes down to one block and moves in half blocks.** Eight blocks was more
   than anyone needs for a box at arm's length, and a whole-block step was too coarse up close.
 
-The mod id, the Modrinth slug, the Java package and the settings file are all unchanged, so an
-upgrade needs no action at all.
+This 1.3.3 build is also the one that renames the mod (see *Renamed to taintedmikes better
+pvphitboxes* above), so a settings file written by 1.2.x is not carried over and a fresh default one
+is created. The triggers, colours and defaults themselves are exactly the ones described here.
 
 ### Changed in 1.2.2
 

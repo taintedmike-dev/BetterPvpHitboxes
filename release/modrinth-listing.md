@@ -130,7 +130,10 @@ Made by **taintedmike**. MIT licence.
 Use the same changelog on all ten entries.
 
 ```markdown
-Two new options, both off by default, so an upgrade looks exactly like 1.2.2 did.
+Two new options, both off by default, so the boxes look exactly like 1.2.2 did.
+
+This is also the release that renames the mod to **taintedmikes better pvphitboxes** and adds the
+26.x builds; the new mod id means a fresh settings file on first launch.
 
 ### Added
 
@@ -159,14 +162,14 @@ Two new options, both off by default, so an upgrade looks exactly like 1.2.2 did
 - Purely visual and client-side. Targeting, reach, collision and hit registration are untouched, and
   the outline and the tint both stay hidden behind blocks exactly like F3+B.
 - Other players only - never you, never mobs.
-- Works on Minecraft 1.21 through 1.21.11.
+- Works on Minecraft 1.21 through 1.21.11, plus 26.1 through 26.3.
 ```
 
 ---
 
 ## Changelog for the 1.2.2 version entries
 
-Use the same changelog on all ten entries.
+Use the same changelog on all seven entries.
 
 ```markdown
 The sample on the settings screen now shows a player standing in a cobweb the way the game does.
@@ -200,7 +203,7 @@ The sample on the settings screen now shows a player standing in a cobweb the wa
 
 ## Changelog for the 1.2.1 version entries
 
-Use the same changelog on all ten entries.
+Use the same changelog on all seven entries.
 
 ```markdown
 The sample on the settings screen now shows the poses it is supposed to show.
@@ -243,7 +246,7 @@ The sample on the settings screen now shows the poses it is supposed to show.
 
 ## Changelog for the 1.2.0 version entries
 
-Use the same changelog on all ten entries.
+Use the same changelog on all seven entries.
 
 ```markdown
 The outline color is now set per trigger, so a player caught in a cobweb, a player swimming, a player
